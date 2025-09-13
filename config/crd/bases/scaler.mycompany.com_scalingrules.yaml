@@ -1,0 +1,128 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.18.0
+  name: scalingrules.scaler.mycompany.com
+spec:
+  group: scaler.mycompany.com
+  names:
+    kind: ScalingRule
+    listKind: ScalingRuleList
+    plural: scalingrules
+    singular: scalingrule
+  scope: Namespaced
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: ScalingRule is the Schema for the scalingrules API
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: spec defines the desired state of ScalingRule
+            properties:
+              cooldownSeconds:
+                format: int32
+                type: integer
+              deploymentName:
+                type: string
+              historyLimit:
+                type: integer
+              maxReplicas:
+                format: int32
+                type: integer
+              minReplicas:
+                format: int32
+                type: integer
+              namespace:
+                type: string
+              natsMonitoringURL:
+                type: string
+              pollIntervalSeconds:
+                format: int32
+                type: integer
+              scaleDownThreshold:
+                format: int32
+                type: integer
+              scaleUpThreshold:
+                format: int32
+                type: integer
+              subject:
+                type: string
+            required:
+            - deploymentName
+            - maxReplicas
+            - minReplicas
+            - namespace
+            - natsMonitoringURL
+            - pollIntervalSeconds
+            - scaleDownThreshold
+            - scaleUpThreshold
+            - subject
+            type: object
+          status:
+            description: status defines the observed state of ScalingRule
+            properties:
+              currentReplicas:
+                format: int32
+                type: integer
+              history:
+                items:
+                  properties:
+                    fromReplicas:
+                      description: The number of replicas before the scaling event.
+                      format: int32
+                      type: integer
+                    reason:
+                      description: Reason for the scaling event.
+                      type: string
+                    time:
+                      description: Time when the scaling event occurred.
+                      format: date-time
+                      type: string
+                    toReplicas:
+                      description: The number of replicas after the scaling event.
+                      format: int32
+                      type: integer
+                  required:
+                  - fromReplicas
+                  - reason
+                  - time
+                  - toReplicas
+                  type: object
+                type: array
+              lastScaleTime:
+                format: date-time
+                type: string
+              queueHistory:
+                items:
+                  type: integer
+                type: array
+            required:
+            - currentReplicas
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

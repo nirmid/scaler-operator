@@ -1,0 +1,15 @@
+FROM golang:1.25-alpine
+
+WORKDIR /workspace
+
+RUN apk add --no-cache git curl build-base bash
+
+RUN go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+
+CMD export KUBEBUILDER_ASSETS=$(setup-envtest use 1.28.3 -p path) && \
+    make test

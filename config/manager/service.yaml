@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+
+  name: controller-manager-service
+  namespace: system
+spec:
+  selector:
+    control-plane: controller-manager
+    app.kubernetes.io/name: scaler-operator
+  ports:
+    - name: http-events
+      port: 8686
+      protocol: TCP
+      targetPort: http-events

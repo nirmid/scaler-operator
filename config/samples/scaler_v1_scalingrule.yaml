@@ -1,0 +1,24 @@
+# config/samples/scaler_v1_scalingrule.yaml
+apiVersion: scaler.mycompany.com/v1
+kind: ScalingRule
+metadata:
+  labels:
+    app.kubernetes.io/name: scalingrule
+    app.kubernetes.io/instance: scalingrule-sample
+    app.kubernetes.io/part-of: scaler-operator
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/created-by: scaler-operator
+  name: scalingrule-sample
+spec:
+  deploymentName: nginx-deployment
+  namespace: default
+  minReplicas: 1
+  maxReplicas: 5
+
+  natsMonitoringURL: "http://mock-nats-server.default.svc.cluster.local:8080"
+  subject: "test-subject"
+  scaleUpThreshold: 50
+  scaleDownThreshold: 10
+  pollIntervalSeconds: 15
+  historyLimit: 10
+  CooldownSeconds: 10
